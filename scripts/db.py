@@ -76,7 +76,7 @@ CREATE INDEX IF NOT EXISTS idx_posts_hash ON posts(content_hash);
 
 DEFAULT_SITES = [
     ("sleepupgradehub", "sleepupgradehub.com", "sleep",
-     "C:/Users/06123/GitHub/astrowind"),
+     str(Path(__file__).resolve().parents[2] / "astrowind")),
     ("tradinghub",      "tradinghub.com",      "trading",   None),
     ("aitoolsedge",     "aitoolsedge.com",     "ai-tools",  None),
     ("codestackhub",    "codestackhub.com",    "dev-tools", None),

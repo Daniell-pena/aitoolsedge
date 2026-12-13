@@ -5,7 +5,7 @@ from pathlib import Path
 
 from db import find_similar, get_conn, normalize_text, shingles, site_id
 
-REPO = Path("C:/Users/06123/GitHub/astrowind")
+REPO = Path(__file__).resolve().parents[2] / "astrowind"
 
 
 def main() -> None:

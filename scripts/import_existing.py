@@ -7,7 +7,7 @@ from pathlib import Path
 
 from db import content_hash, get_conn, init, shingles, site_id
 
-REPO = Path("C:/Users/06123/GitHub/astrowind")
+REPO = Path(__file__).resolve().parents[2] / "astrowind"
 SITE_SLUG = "sleepupgradehub"
 
 

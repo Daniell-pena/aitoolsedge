@@ -6,7 +6,7 @@ set -euo pipefail
 
 OWNER="daperk"
 NICHES=("tradinghub" "aitoolsedge" "codestackhub")
-BASE="C:/Users/06123/GitHub"
+BASE="$(cd "$(dirname "$0")/../.." && pwd)"
 
 for slug in "${NICHES[@]}"; do
   dir="$BASE/$slug"
@@ -50,5 +50,5 @@ echo "Then update sites table:"
 echo "  python -c \"import sys; sys.path.insert(0,'scripts'); from db import get_conn"
 echo "  conn=get_conn()"
 echo "  for slug in ('tradinghub','aitoolsedge','codestackhub'):"
-echo "    conn.execute('UPDATE sites SET repo_path=? WHERE slug=?', (f'C:/Users/06123/GitHub/{slug}', slug))"
+echo "    conn.execute('UPDATE sites SET repo_path=? WHERE slug=?', (f'$BASE/{slug}', slug))"
 echo "  conn.commit()\""

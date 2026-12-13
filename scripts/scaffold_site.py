@@ -5,7 +5,7 @@ strips sleep-specific content, and writes a niche-customized config.
 
 Usage:
   python scripts/scaffold_site.py --niche trading
-  python scripts/scaffold_site.py --niche ai-tools --target C:/Users/06123/GitHub/aitoolsedge
+  python scripts/scaffold_site.py --niche ai-tools --target ../aitoolsedge
   python scripts/scaffold_site.py --all           # scaffold all 3 unbuilt niches
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ from pathlib import Path
 
 from niches import NICHES
 
-SRC = Path("C:/Users/06123/GitHub/astrowind")
+SRC = Path(__file__).resolve().parents[2] / "astrowind"
 
 EXCLUDE_DIRS = {".git", ".github", "node_modules", "dist", ".astro", ".vercel",
                 ".claude", "data", "venv", ".venv"}
@@ -532,7 +532,7 @@ def main() -> None:
         for niche_key, cfg in NICHES.items():
             if niche_key == "sleep":
                 continue
-            target = Path(f"C:/Users/06123/GitHub/{cfg['site_slug']}")
+            target = Path(__file__).resolve().parents[2] / cfg["site_slug"]
             rc |= scaffold(niche_key, target, force=args.force)
         sys.exit(rc)
 
@@ -541,7 +541,7 @@ def main() -> None:
 
     cfg = NICHES[args.niche]
     target = Path(args.target) if args.target else \
-        Path(f"C:/Users/06123/GitHub/{cfg['site_slug']}")
+        Path(__file__).resolve().parents[2] / cfg["site_slug"]
     sys.exit(scaffold(args.niche, target, force=args.force))
 
 

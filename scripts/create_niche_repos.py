@@ -22,7 +22,7 @@ import requests
 OWNER = os.environ.get("GITHUB_OWNER", "daperk")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 NICHES = ["tradinghub", "aitoolsedge", "codestackhub"]
-BASE = Path("C:/Users/06123/GitHub")
+BASE = Path(__file__).resolve().parents[2]
 
 
 def repo_exists(slug: str) -> bool:
